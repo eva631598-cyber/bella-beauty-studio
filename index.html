@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bella Beauty Studio | Extensão de Cílios</title>
+<meta name="claude:search" content="Site de um estúdio de extensão de cílios, com procedimentos, preços, quiz de visagismo e agendamento pelo WhatsApp. Visual delicado em preto, branco e lilás.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#121014;--mut:#5f5866;--lil:#efe8f8;--lil2:#c9b5e6;--ink:#121014;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141117;--fg:#f7f4fa;--mut:#beb5c8;--lil:#231d2c;--ink:#000;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141117;--fg:#f7f4fa;--mut:#beb5c8;--lil:#231d2c;--ink:#000;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--fg);font:300 1.05rem/1.75 Jost,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+h1,h2,h3,.logo,.preco{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:24px}
+h3{font-size:1.5rem}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg);border-bottom:1px solid var(--lil);display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;flex-wrap:wrap}
+.logo{text-decoration:none;font-size:1.2rem}
+nav{display:flex;gap:22px;font-size:.95rem}
+nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:.3s}
+nav a:hover{border-color:var(--lil2)}
+#menu{display:none;background:none;border:1px solid var(--lil2);color:var(--fg);border-radius:30px;padding:6px 18px;font:inherit}
+@media(max-width:1000px){#menu{display:block}nav{display:none;width:100%;flex-direction:column;gap:6px;padding-top:12px}nav.on{display:flex}}
+section{padding:clamp(72px,10vw,130px) 6vw}
+.in{max-width:1100px;margin:auto}
+.center{text-align:center}
+.sub{color:var(--mut);max-width:620px;margin:0 auto 40px}
+.btn{display:inline-block;background:#121014;color:#fff;border:1px solid var(--lil2);border-radius:50px;padding:16px 30px;font:400 .95rem Jost,sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;text-align:center;transition:.3s}
+.btn:hover{background:var(--lil2);color:#121014;transform:translateY(-2px)}
+:focus-visible{outline:3px solid #9d7fcb;outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:6vw;align-items:center;min-height:82vh;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.7rem,8vw,6.4rem);margin-bottom:24px}
+.frase{font:400 clamp(1.25rem,2.6vw,1.7rem)/1.5 "Bodoni Moda",serif;font-style:italic;margin-bottom:18px}
+.hero p{max-width:540px}.hero .btn{margin-top:30px}
+.arco{border-radius:500px 500px 8px 8px;background:var(--lil);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;color:var(--mut);padding:24px;width:100%;overflow:hidden}
+.arco::after{content:"";position:absolute;inset:12px;border:1px solid var(--lil2);border-radius:inherit}
+.arco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mono{font:400 clamp(4rem,9vw,7rem) "Bodoni Moda",serif;color:var(--fg)}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .arco{max-width:300px;margin:auto}}
+.lilas{background:var(--lil)}
+.carta{max-width:680px;margin:auto;text-align:center}.carta p{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:64px 36px;margin-top:48px}
+.proc .arco{margin-bottom:22px;transition:.5s;font-size:.9rem}
+.proc:hover .arco{transform:translateY(-6px)}
+.proc p{color:var(--mut);margin:8px 0 12px}
+.proc ul{list-style:none;font-size:.95rem}.proc li{border-top:1px solid var(--lil2);padding:6px 0}
+.escuro{background:var(--ink);color:#fff}
+.quiz{max-width:640px;margin:auto;background:var(--bg);color:var(--fg);border-radius:220px 220px 16px 16px;padding:80px clamp(20px,6vw,56px) 40px;text-align:center}
+.barra{height:3px;background:var(--lil);margin:14px 0 26px}.barra i{display:block;height:100%;background:var(--lil2);transition:width .4s}
+.op{display:block;width:100%;margin:12px 0;padding:15px;background:none;color:var(--fg);border:1px solid var(--lil2);border-radius:50px;font:inherit;cursor:pointer;transition:.25s}
+.op:hover{background:var(--lil)}
+.link{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer;margin-top:18px}
+.agenda{max-width:520px;margin:auto;text-align:left}.agenda label{display:block;margin:16px 0 6px}
+.agenda input,.agenda select{width:100%;padding:13px 18px;border:1px solid var(--lil2);border-radius:50px;background:var(--bg);color:var(--fg);font:inherit}
+.horas{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.horas .op{margin:0;padding:10px;background:var(--bg)}.horas .op[aria-pressed=true]{background:#c9b5e6;border-color:#8f6cc4;color:#121014;font-weight:500}
+.agenda>.btn{display:block;margin-top:24px}#aviso{min-height:1.8em;text-align:center;margin-top:12px}
+.nota{font-size:.88rem;color:var(--mut);margin:22px 0}
+.precos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px;max-width:760px;margin:40px auto}
+.card{border:1px solid var(--lil2);padding:12px;border-radius:200px 200px 12px 12px}
+.card div{background:var(--lil);border-radius:inherit;padding:64px 16px 40px}
+.preco{font-size:3.8rem}
+footer{background:#121014;color:#fff;text-align:center;padding:72px 6vw 110px}
+footer nav{display:flex;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin-top:28px}
+.zap{position:fixed;right:16px;bottom:0;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:12px 22px;z-index:9;box-shadow:0 6px 24px #0004}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#inicio">Bella Beauty Studio</a>
+<button id="menu" aria-expanded="false">Menu</button>
+<nav id="nav"><a href="#inicio">Início</a><a href="#historia">Minha história</a><a href="#procedimentos">Procedimentos</a><a href="#quiz">Quiz</a><a href="#valores">Valores</a><a href="#agendamento">Agendamento</a><a href="#localizacao">Localização</a></nav>
+</header>
+<main>
+<section id="inicio" class="hero in">
+<div>
+<h1>BELLA BEAUTY STUDIO</h1>
+<p class="frase">“Realçando sua beleza, um olhar de cada vez.”</p>
+<p>Um estúdio de extensão de cílios onde cada atendimento é realizado com carinho, dedicação e atenção aos detalhes.</p>
+<a class="btn wa">AGENDAR MEU HORÁRIO</a>
+</div>
+<div class="arco" data-foto="capa"><span class="mono">B</span></div>
+</section>
+
+<section id="historia" class="lilas"><div class="carta">
+<h2>Conheça minha história</h2>
+<p>Olá! Seja muito bem-vinda ao Bella Beauty Studio!</p>
+<p>Sou uma menina de 16 anos que carrega um sonho desde sempre: trabalhar com beleza e transformar olhares através da extensão de cílios.</p>
+<p>Mesmo jovem, tenho uma enorme dedicação por aquilo que faço. Estudo, pratico e busco melhorar minhas técnicas a cada dia, porque acredito que cada detalhe faz diferença.</p>
+<p>O Bella Beauty Studio nasceu de um sonho, da vontade de crescer e de transformar minha paixão em profissão.</p>
+<p>Aqui, cada cliente é especial e cada atendimento é realizado com muito carinho, cuidado e dedicação.</p>
+<p class="frase">Obrigada por fazer parte desse sonho!</p>
+</div></section>
+
+<section id="procedimentos"><div class="in">
+<div class="center"><h2>Conheça nossos procedimentos</h2><p class="sub">Do mais natural ao mais intenso: encontre o efeito que tem a sua cara.</p></div>
+<div class="grid" id="lista"></div>
+</div></section>
+
+<section id="quiz" class="escuro">
+<div class="center"><h2>NÃO SABE QUAL COMBINA MELHOR COM VOCÊ?</h2><p style="max-width:620px;margin:0 auto 40px">Descubra qual estilo de cílios combina com seu formato de olhos, sua personalidade e o resultado que deseja alcançar!</p></div>
+<div class="quiz" id="caixa" aria-live="polite"></div>
+</section>
+
+<section id="valores" class="center">
+<h2>Investimento na sua beleza</h2>
+<div class="precos">
+<div class="card"><div><h3>Extensão de cílios</h3><p class="preco">R$ 80,00</p><p>Todos os modelos</p></div></div>
+<div class="card"><div><h3>Manutenção</h3><p class="preco">R$ 50,00</p><p>Para manter seu olhar em dia</p></div></div>
+</div>
+<a class="btn wa">AGENDAR AGORA</a>
+</section>
+
+<section id="agendamento" class="lilas center">
+<h2>Seu horário está a uma mensagem</h2>
+<p class="sub">Escolha o dia e o horário. A reserva é confirmada pelo WhatsApp.</p>
+<div class="agenda">
+<label for="nome">Seu nome</label><input id="nome" autocomplete="name">
+<label for="modelo">Procedimento</label><select id="modelo"></select>
+<label for="data">Dia</label><input id="data" type="date">
+<label>Horário</label><div class="horas" id="horas"></div>
+<a class="btn" id="enviar" target="_blank" rel="noopener" href="#agendamento">FINALIZAR ATENDIMENTO PELO WHATSAPP</a>
+<p id="aviso" role="status"></p>
+</div>
+</section>
+
+<section id="localizacao" class="center">
+<h2>Onde estamos</h2>
+<p class="sub">Rua Maria das Dores Carneiro, número 125.<br>Bairro Francisco Duarte.</p>
+<a class="btn" id="mapa" target="_blank" rel="noopener">Abrir no Google Maps</a>
+</section>
+</main>
+<footer>
+<p class="logo" style="font-size:1.8rem">BELLA BEAUTY STUDIO</p>
+<p>“Um olhar marcante começa aqui.”</p>
+<nav><a href="#inicio">Página inicial</a><a href="#historia">Minha história</a><a href="#procedimentos">Procedimentos</a><a href="#quiz">Quiz de visagismo</a><a href="#valores">Valores</a><a href="#agendamento">Agendamento</a><a href="#localizacao">Localização</a></nav>
+</footer>
+<a class="btn zap wa">WhatsApp</a>
+<script>
+/* CONFIGURAÇÃO */
+const NUMERO="5534991644198"; // DDI + DDD + número, só dígitos
+const HORARIOS=[8,11,14,17,20];
+const ENDERECO="Rua Maria das Dores Carneiro, 125, Francisco Duarte";
+const FOTOS={"capa":"data:image/jpeg;base64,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
